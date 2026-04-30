@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structify</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 320px;
+      min-height: 400px;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .header {
+      padding: 20px;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .header p {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+    .content {
+      padding: 16px;
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    .section h3 {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f1f5f9;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: #334155;
+      border-color: #0ea5e9;
+    }
+    .btn-icon {
+      display: inline-block;
+      width: 20px;
+      margin-right: 12px;
+      text-align: center;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .stat {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0ea5e9;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .cheatsheet {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .cheatsheet-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 12px;
+    }
+    .cheatsheet-item:last-child {
+      border-bottom: none;
+    }
+    .cheatsheet-item span:first-child {
+      color: #f1f5f9;
+    }
+    .cheatsheet-item span:last-child {
+      color: #94a3b8;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Structify</h1>
+    <p>DSA Learning Companion</p>
+  </div>
+  
+  <div class="content">
+    <div class="section">
+      <h3>Quick Actions</h3>
+      <button class="btn" id="openWebApp">
+        <span class="btn-icon">🚀</span>
+        Open Web Platform
+      </button>
+      <button class="btn" id="openPatterns">
+        <span class="btn-icon">📚</span>
+        View Pattern Library
+      </button>
+    </div>
+
+    <div class="section">
+      <h3>Your Stats</h3>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="problemsCount">0</div>
+          <div class="stat-label">Problems</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="notesCount">0</div>
+          <div class="stat-label">Notes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Complexity Cheatsheet</h3>
+      <div class="cheatsheet">
+        <div class="cheatsheet-item">
+          <span>Array Access</span>
+          <span>O(1)</span>
+        </div>
+        <div class="cheatsheet-item">
+          <span>Binary Search</span>
+          <span>O(log n)</span>
+        </div>
+        <div class="cheatsheet-item">
+          <span>Simple Loop</span>
+          <span>O(n)</span>
+        </div>
+        <div class="cheatsheet-item">
+          <span>Merge Sort</span>
+          <span>O(n log n)</span>
+        </div>
+        <div class="cheatsheet-item">
+          <span>Nested Loops</span>
+          <span>O(n²)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
