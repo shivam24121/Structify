@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structify - Options</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 400px;
+      min-height: 500px;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .section {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .section h3 {
+      font-size: 14px;
+      color: #0ea5e9;
+      margin-bottom: 12px;
+    }
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #334155;
+    }
+    .option:last-child {
+      border-bottom: none;
+    }
+    .option-label {
+      font-size: 14px;
+    }
+    .option-desc {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    select {
+      background: #334155;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+    }
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      background: #334155;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle.active {
+      background: #0ea5e9;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle.active::after {
+      transform: translateX(24px);
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .btn-secondary {
+      background: #334155;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ Structify Settings</h1>
+  <p class="subtitle">Configure your DSA learning experience</p>
+  
+  <div class="section">
+    <h3>Default Visualizations</h3>
+    <div class="option">
+      <div>
+        <div class="option-label">Default Algorithm</div>
+        <div class="option-desc">Initial algorithm when opening the app</div>
+      </div>
+      <select id="defaultAlgorithm">
+        <option value="bubbleSort">Bubble Sort</option>
+        <option value="mergeSort">Merge Sort</option>
+        <option value="quickSort">Quick Sort</option>
+        <option value="heapSort">Heap Sort</option>
+        <option value="dijkstra">Dijkstra's Algorithm</option>
+        <option value="bfs">Breadth-First Search</option>
+        <option value="dfs">Depth-First Search</option>
+      </select>
+    </div>
+    <div class="option">
+      <div>
+        <div class="option-label">Array Size</div>
+        <div class="option-desc">Default number of elements</div>
+      </div>
+      <select id="defaultArraySize">
+        <option value="10">10 elements</option>
+        <option value="20">20 elements</option>
+        <option value="30" selected>30 elements</option>
+        <option value="50">50 elements</option>
+        <option value="100">100 elements</option>
+      </select>
+    </div>
+    <div class="option">
+      <div>
+        <div class="option-label">Animation Speed</div>
+        <div class="option-desc">Speed of visualization playback</div>
+      </div>
+      <select id="defaultSpeed">
+        <option value="slow">Slow</option>
+        <option value="normal" selected>Normal</option>
+        <option value="fast">Fast</option>
+        <option value="instant">Instant</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Features</h3>
+    <div class="option">
+      <div>
+        <div class="option-label">Show Complexity Info</div>
+        <div class="option-desc">Display time/space complexity for algorithms</div>
+      </div>
+      <div class="toggle active" id="showComplexity" data-enabled="true"></div>
+    </div>
+    <div class="option">
+      <div>
+        <div class="option-label">Enable Sound Effects</div>
+        <div class="option-desc">Play sounds during visualizations</div>
+      </div>
+      <div class="toggle" id="enableSound" data-enabled="false"></div>
+    </div>
+    <div class="option">
+      <div>
+        <div class="option-label">Auto-save Progress</div>
+        <div class="option-desc">Remember your last session</div>
+      </div>
+      <div class="toggle active" id="autoSave" data-enabled="true"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Data</h3>
+    <button class="btn btn-secondary" id="exportData">Export Settings</button>
+    <button class="btn btn-secondary" id="importData">Import Settings</button>
+    <button class="btn btn-secondary" id="resetData" style="margin-top: 8px; background: #ef4444;">Reset All Settings</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

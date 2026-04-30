@@ -294,3 +294,165 @@ new MutationObserver(() => {
     init();
   }
 }).observe(document, { subtree: true, childList: true });
+
+// ============================================
+// GitHub Code Push Feature
+// ============================================
+
+// Detect code submission and offer GitHub push
+function detectCodeSubmission() {
+  // Look for submit buttons and code editors
+  const submitButtons = document.querySelectorAll('button');
+  const codeEditors = document.querySelectorAll('pre, code, .code-editor, textarea');
+  
+  for (const btn of submitButtons) {
+    const text = btn.textContent.toLowerCase();
+    if (text.includes('submit') || text.includes('run') || text.includes('submit')) {
+      btn.addEventListener('click', async () => {
+        // Wait for submission to complete
+        setTimeout(async () => {
+          await captureAndOfferPush();
+        }, 3000);
+      });
+    }
+  }
+}
+
+// Capture code from various platforms
+function captureCode() {
+  let code = '';
+  let problemName = '';
+  
+  // LeetCode
+  const leetCodeEditor = document.querySelector('.monaco-editor');
+  const leetCodeTitle = document.querySelector('[data-cy="question-title"]');
+  if (leetCodeEditor) {
+    // Try to get code from Monaco editor
+    const lines = leetCodeEditor.querySelectorAll('.view-line');
+    code = Array.from(lines).map(l => l.textContent).join('\n');
+    problemName = leetCodeTitle?.textContent || 'leetcode-problem';
+  }
+  
+  // Codeforces
+  const cfCode = document.querySelector('.code-editor .ace_content');
+  const cfTitle = document.querySelector('.problem-title');
+  if (cfCode) {
+    code = cfCode.textContent;
+    problemName = cfTitle?.textContent || 'codeforces-problem';
+  }
+  
+  // GeeksForGeeks
+  const gfgCode = document.querySelector('.code-textarea');
+  const gfgTitle = document.querySelector('.problem-title');
+  if (gfgCode) {
+    code = gfgCode.value;
+    problemName = gfgTitle?.textContent || 'gfg-problem';
+  }
+  
+  return { code, problemName: problemName.trim() };
+}
+
+// Offer to push code to GitHub
+async function captureAndOfferPush() {
+  const { code, problemName } = captureCode();
+  
+  if (!code || code.length < 10) return;
+  
+  // Save submission for later push
+  const submission = {
+    code,
+    problemName,
+    timestamp: Date.now(),
+    platform: getCurrentPlatform()
+  };
+  
+  // Store for popup to access
+  chrome.storage.local.set({ structify_lastSubmission: submission });
+  
+  // Show notification
+  showPushNotification(submission);
+}
+
+function getCurrentPlatform() {
+  const url = window.location.hostname;
+  if (url.includes('leetcode')) return 'leetcode';
+  if (url.includes('codeforces')) return 'codeforces';
+  if (url.includes('geeksforgeeks')) return 'gfg';
+  return 'unknown';
+}
+
+function showPushNotification(submission) {
+  // Create a floating notification
+  const existing = document.getElementById('structify-push-notification');
+  if (existing) existing.remove();
+  
+  const notification = document.createElement('div');
+  notification.id = 'structify-push-notification';
+  notification.innerHTML = `
+    <div class="structify-notif-content">
+      <span>Code submitted! Want to push to GitHub?</span>
+      <button id="structify-push-now">Push Now</button>
+      <button id="structify-push-later">Later</button>
+    </div>
+  `;
+  
+  const style = document.createElement('style');
+  style.textContent = `
+    #structify-push-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      border: 1px solid #0ea5e9;
+      border-radius: 8px;
+      padding: 12px 16px;
+      z-index: 10000;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    .structify-notif-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f1f5f9;
+      font-size: 13px;
+    }
+    #structify-push-now {
+      background: #0ea5e9;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    #structify-push-later {
+      background: transparent;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      color: #94a3b8;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+  `;
+  
+  document.head.appendChild(style);
+  document.body.appendChild(notification);
+  
+  document.getElementById('structify-push-now')?.addEventListener('click', () => {
+    notification.remove();
+    // Trigger GitHub push via message
+    chrome.runtime.sendMessage({ type: 'PUSH_TO_GITHUB', submission });
+  });
+  
+  document.getElementById('structify-push-later')?.addEventListener('click', () => {
+    notification.remove();
+  });
+  
+  // Auto-remove after 10 seconds
+  setTimeout(() => notification.remove(), 10000);
+}
+
+// Initialize code capture
+detectCodeSubmission();

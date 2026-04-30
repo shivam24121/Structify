@@ -5,40 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Structify</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      width: 320px;
-      min-height: 400px;
+      width: 360px;
+      min-height: 500px;
       background: #0f172a;
       color: #f1f5f9;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .header {
-      padding: 20px;
+      padding: 16px;
       background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
       text-align: center;
     }
-    .header h1 {
-      font-size: 24px;
-      font-weight: 700;
-    }
-    .header p {
-      font-size: 12px;
-      opacity: 0.8;
-      margin-top: 4px;
-    }
-    .content {
-      padding: 16px;
-    }
-    .section {
-      margin-bottom: 16px;
-    }
+    .header h1 { font-size: 20px; font-weight: 700; }
+    .header p { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+    .content { padding: 12px; }
+    .section { margin-bottom: 12px; }
     .section h3 {
-      font-size: 12px;
+      font-size: 11px;
       color: #94a3b8;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -47,130 +32,261 @@
     .btn {
       display: block;
       width: 100%;
-      padding: 12px;
+      padding: 10px 12px;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 8px;
       color: #f1f5f9;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       text-align: left;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       transition: all 0.2s;
     }
     .btn:hover {
       background: #334155;
       border-color: #0ea5e9;
     }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      border: none;
+      text-align: center;
+      font-weight: 600;
+    }
     .btn-icon {
       display: inline-block;
       width: 20px;
-      margin-right: 12px;
+      margin-right: 8px;
       text-align: center;
     }
     .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
     .stat {
       background: #1e293b;
-      padding: 12px;
+      padding: 10px 6px;
       border-radius: 8px;
       text-align: center;
     }
-    .stat-value {
-      font-size: 20px;
-      font-weight: 700;
-      color: #0ea5e9;
-    }
-    .stat-label {
-      font-size: 11px;
-      color: #94a3b8;
-    }
-    .cheatsheet {
+    .stat-value { font-size: 16px; font-weight: 700; color: #0ea5e9; }
+    .stat-label { font-size: 9px; color: #94a3b8; margin-top: 2px; }
+    .profile-card {
       background: #1e293b;
       border-radius: 8px;
       padding: 12px;
+      margin-bottom: 8px;
     }
-    .cheatsheet-item {
+    .profile-header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #334155;
+      margin-bottom: 8px;
+    }
+    .profile-info { display: flex; align-items: center; gap: 10px; }
+    .profile-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .profile-name { font-size: 13px; font-weight: 600; }
+    .profile-handle { font-size: 11px; color: #94a3b8; }
+    .profile-stats { display: flex; gap: 12px; font-size: 11px; }
+    .profile-stat { text-align: center; }
+    .profile-stat-value { font-weight: 700; color: #0ea5e9; }
+    .profile-stat-label { font-size: 9px; color: #94a3b8; }
+    .unlink-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .input-group { margin-bottom: 8px; }
+    .input-group label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #f1f5f9;
+      font-size: 13px;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+    }
+    .platform-select {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .platform-btn {
+      padding: 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f1f5f9;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .platform-btn:hover, .platform-btn.active {
+      border-color: #0ea5e9;
+      background: #334155;
+    }
+    .contest-alert {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 6px;
+      border-left: 3px solid #f59e0b;
+    }
+    .contest-name { font-size: 12px; font-weight: 600; }
+    .contest-time { font-size: 10px; color: #94a3b8; margin-top: 4px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
       font-size: 12px;
     }
-    .cheatsheet-item:last-child {
-      border-bottom: none;
-    }
-    .cheatsheet-item span:first-child {
-      color: #f1f5f9;
-    }
-    .cheatsheet-item span:last-child {
+    .refresh-btn {
+      background: none;
+      border: none;
       color: #94a3b8;
-      font-family: monospace;
+      cursor: pointer;
+      font-size: 11px;
+      float: right;
+    }
+    .link-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 100;
+    }
+    .link-modal.show { display: block; }
+    .modal-content {
+      background: #1e293b;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .close-modal {
+      float: right;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 18px;
     }
   </style>
 </head>
 <body>
   <div class="header">
-    <h1>Structify</h1>
-    <p>DSA Learning Companion</p>
+    <h1>⚡ Structify</h1>
+    <p>DSA Learning Hub</p>
   </div>
   
   <div class="content">
+    <!-- Linked Profiles Section -->
+    <div class="section" id="profilesSection">
+      <h3>📊 Your Progress <button class="refresh-btn" id="refreshData">↻</button></h3>
+      <div id="profilesContainer">
+        <div class="loading">Loading profiles...</div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
     <div class="section">
-      <h3>Quick Actions</h3>
+      <h3>🚀 Quick Actions</h3>
       <button class="btn" id="openWebApp">
-        <span class="btn-icon">🚀</span>
-        Open Web Platform
+        <span class="btn-icon">🎯</span>
+        Open Visualizer
       </button>
-      <button class="btn" id="openPatterns">
-        <span class="btn-icon">📚</span>
-        View Pattern Library
+      <button class="btn" id="linkProfile">
+        <span class="btn-icon">🔗</span>
+        Link New Profile
       </button>
     </div>
 
-    <div class="section">
-      <h3>Your Stats</h3>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-value" id="problemsCount">0</div>
-          <div class="stat-label">Problems</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value" id="notesCount">0</div>
-          <div class="stat-label">Notes</div>
-        </div>
+    <!-- Upcoming Contests -->
+    <div class="section" id="contestsSection">
+      <h3>📅 Upcoming Contests</h3>
+      <div id="contestsContainer">
+        <div class="loading">Loading contests...</div>
       </div>
     </div>
 
+    <!-- GitHub Section -->
     <div class="section">
-      <h3>Complexity Cheatsheet</h3>
-      <div class="cheatsheet">
-        <div class="cheatsheet-item">
-          <span>Array Access</span>
-          <span>O(1)</span>
-        </div>
-        <div class="cheatsheet-item">
-          <span>Binary Search</span>
-          <span>O(log n)</span>
-        </div>
-        <div class="cheatsheet-item">
-          <span>Simple Loop</span>
-          <span>O(n)</span>
-        </div>
-        <div class="cheatsheet-item">
-          <span>Merge Sort</span>
-          <span>O(n log n)</span>
-        </div>
-        <div class="cheatsheet-item">
-          <span>Nested Loops</span>
-          <span>O(n²)</span>
-        </div>
-      </div>
+      <h3>🐙 GitHub</h3>
+      <button class="btn" id="linkGitHub">
+        <span class="btn-icon">🔗</span>
+        Link GitHub
+      </button>
+      <button class="btn" id="pushCode" style="display:none;">
+        <span class="btn-icon">📤</span>
+        Push Last Submission
+      </button>
     </div>
   </div>
+
+  <!-- Link Profile Modal -->
+  <div class="link-modal" id="linkModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">×</button>
+      <div class="modal-title">Link Profile</div>
+      <div class="platform-select">
+        <button class="platform-btn" data-platform="codeforces">🏆 Codeforces</button>
+        <button class="platform-btn" data-platform="leetcode">💻 LeetCode</button>
+        <button class="platform-btn" data-platform="gfg">📚 GeeksForGeeks</button>
+        <button class="platform-btn" data-platform="github">🐙 GitHub</button>
+      </div>
+      <div class="input-group" id="handleInput" style="display:none;">
+        <label id="handleLabel">Username / Handle</label>
+        <input type="text" id="profileHandle" placeholder="Enter your username">
+      </div>
+      <button class="btn btn-primary" id="saveProfile" style="display:none; margin-top:12px;">
+        Save Profile
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
 
   <script src="popup.js"></script>
 </body>

@@ -3,7 +3,7 @@
  */
 
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Navigation from './components/Navigation';
 
@@ -23,7 +23,7 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-dark-bg">
         {/* Mobile menu button */}
         <button
@@ -59,7 +59,7 @@ function App() {
           </Routes>
         </main>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
